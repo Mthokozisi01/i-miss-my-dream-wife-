@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does My Dream Wife Miss Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #241726;
+    --plum: #34212f;
+    --plum-deep: #1b1120;
+    --gold: #d7a860;
+    --gold-soft: #e8c98d;
+    --blush: #e8a9bd;
+    --cream: #f5ecdf;
+    --rose-muted: #b3768c;
+    --wax: #8a2c3b;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% -10%, var(--plum) 0%, var(--plum-deep) 55%, var(--ink) 100%);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* Ambient floating specks */
+  .ambient{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .speck{
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    opacity: 0.35;
+    animation: drift 14s linear infinite;
+  }
+  @keyframes drift{
+    0%{ transform: translateY(110vh) translateX(0); opacity: 0; }
+    10%{ opacity: 0.5; }
+    90%{ opacity: 0.4; }
+    100%{ transform: translateY(-10vh) translateX(20px); opacity: 0; }
+  }
+
+  .screen{
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+
+  .hidden{ display: none !important; }
+
+  /* ---------- Screen 1: The Question ---------- */
+  #screen-question .frame{
+    max-width: 560px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow{
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--gold-soft);
+    letter-spacing: 0.5px;
+    margin: 0 0 4px 0;
+  }
+
+  h1.question{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2rem, 5.2vw, 3.1rem);
+    line-height: 1.25;
+    margin: 0 0 42px 0;
+    color: var(--cream);
+    text-shadow: 0 2px 24px rgba(215, 168, 96, 0.15);
+  }
+
+  .heart-mark{
+    width: 34px;
+    height: 34px;
+    margin-bottom: 18px;
+    opacity: 0.85;
+  }
+
+  .btn-row{
+    position: relative;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    width: 100%;
+  }
+
+  .btn{
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 16px 38px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: transform 0.35s cubic-bezier(.2,.9,.3,1.3), box-shadow 0.35s ease, background 0.3s ease;
+  }
+
+  #yes-btn{
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+    color: var(--plum-deep);
+    box-shadow: 0 8px 30px rgba(215, 168, 96, 0.35);
+  }
+  #yes-btn:hover{
+    transform: scale(1.08);
+    box-shadow: 0 10px 36px rgba(215, 168, 96, 0.5);
+  }
+  #yes-btn.grown{
+    padding: 22px 54px;
+    font-size: 1.25rem;
+  }
+
+  #no-btn{
+    background: transparent;
+    color: var(--rose-muted);
+    border: 1.5px solid rgba(179, 118, 140, 0.5);
+  }
+  #no-btn:hover{ color: var(--blush); }
+
+  .hint{
+    margin-top: 34px;
+    font-size: 0.85rem;
+    color: var(--rose-muted);
+    font-style: italic;
+    opacity: 0.8;
+    min-height: 20px;
+  }
+
+  /* ---------- Screen 2: Reasons ---------- */
+  #screen-reasons{
+    justify-content: flex-start;
+    padding-top: 64px;
+  }
+
+  .reasons-header{
+    text-align: center;
+    max-width: 640px;
+    margin-bottom: 46px;
+  }
+
+  .reasons-eyebrow{
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--gold-soft);
+    margin: 0 0 6px 0;
+  }
+
+  h2.reasons-title{
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    margin: 0 0 14px 0;
+    color: var(--cream);
+  }
+
+  .reasons-sub{
+    font-size: 0.95rem;
+    color: var(--rose-muted);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .notes-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 900px;
+    width: 100%;
+    padding-bottom: 60px;
+  }
+
+  .note{
+    perspective: 1200px;
+    height: 148px;
+    cursor: pointer;
+  }
+
+  .note-inner{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(.3,.7,.3,1.1);
+    transform-style: preserve-3d;
+  }
+
+  .note.opened .note-inner{
+    transform: rotateY(180deg);
+  }
+
+  .note-face{
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .note-front{
+    background: linear-gradient(150deg, #3d2740 0%, #2a1a2d 100%);
+    border: 1px solid rgba(215, 168, 96, 0.25);
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+  }
+
+  .note-front:hover{
+    border-color: rgba(215, 168, 96, 0.55);
+  }
+
+  .note-number{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.9rem;
+    color: var(--gold-soft);
+    opacity: 0.9;
+  }
+
+  .note-seal{
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--rose-muted);
+  }
+
+  .note-back{
+    background: linear-gradient(150deg, var(--gold-soft) 0%, #d7a860 100%);
+    color: var(--plum-deep);
+    transform: rotateY(180deg);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .note-close-hint{
+    font-family: 'Caveat', cursive;
+    font-weight: 500;
+    font-size: 0.95rem;
+    opacity: 0.65;
+  }
+
+  .note.final .note-back{
+    background: linear-gradient(150deg, var(--blush) 0%, var(--wax) 100%);
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.7;
+    padding: 32px;
+  }
+
+  .note.final{
+    grid-column: 1 / -1;
+    width: min(700px, 95%);
+    max-width: 700px;
+    height: 190px;
+    margin: 20px auto;
+  }
+
+  .progress{
+    font-size: 0.85rem;
+    color: var(--rose-muted);
+    margin-top: -20px;
+    margin-bottom: 26px;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 480px){
+    .note{ height: 130px; }
+    .btn{ padding: 14px 28px; font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<!-- SCREEN 1: THE QUESTION -->
+<section class="screen" id="screen-question">
+  <div class="frame">
+    <svg class="heart-mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4c2-.3 3.7.6 4.9 2.2C11.7 4.6 13.4 3.7 15.4 4c3.6.5 5.2 4.2 3.6 7.7C21.5 16.4 12 21 12 21z" stroke="#d7a860" stroke-width="1.3"/>
+    </svg>
+    <p class="eyebrow">a question, mid-week, out of nowhere</p>
+    <h1 class="question">Does My Dream Wife<br>Miss Me?</h1>
+    <div class="btn-row" id="btn-row">
+      <button class="btn" id="yes-btn">Yes, always</button>
+      <button class="btn" id="no-btn">Not really</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+</section>
+
+<!-- SCREEN 2: THE REASONS -->
+<section class="screen hidden" id="screen-reasons">
+  <div class="reasons-header">
+    <p class="reasons-eyebrow">since you asked</p>
+    <h2 class="reasons-title">Reasons why I miss my Dream Wife</h2>
+    <p class="reasons-sub">Sixteen little notes. Tap each one open.</p>
+  </div>
+  <p class="progress" id="progress">0 of 16 opened</p>
+  <div class="notes-grid" id="notes-grid"></div>
+</section>
+
+<script>
+  // Ambient specks
+  const ambient = document.getElementById('ambient');
+  for(let i=0;i<28;i++){
+    const s = document.createElement('div');
+    s.className = 'speck';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDelay = (Math.random()*14) + 's';
+    s.style.animationDuration = (10 + Math.random()*10) + 's';
+    ambient.appendChild(s);
+  }
+
+  // Dodging "No" button
+  const noBtn = document.getElementById('no-btn');
+  const yesBtn = document.getElementById('yes-btn');
+  const btnRow = document.getElementById('btn-row');
+  const hint = document.getElementById('hint');
+  const hints = [
+    "hm, try again",
+    "she's not going anywhere, and neither is that answer",
+    "come on now",
+    "you sure about that?",
+    "nice try"
+  ];
+  let hintIndex = 0;
+  let dodgeCount = 0;
+
+  function moveNoButton() {
+    const rowRect = btnRow.getBoundingClientRect();
+    const yesRect = yesBtn.getBoundingClientRect();
+    noBtn.style.position = "fixed";
+    const padding = 30;
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+    let x, y;
+    let safe = false;
+    while (!safe) {
+      x = Math.random() * (window.innerWidth - btnW - padding * 2) + padding;
+      y = Math.random() * (window.innerHeight - btnH - padding * 2) + padding;
+      const noCenterX = x + btnW / 2;
+      const noCenterY = y + btnH / 2;
+      const yesCenterX = yesRect.left + yesRect.width / 2;
+      const yesCenterY = yesRect.top + yesRect.height / 2;
+      const distance = Math.hypot(noCenterX - yesCenterX, noCenterY - yesCenterY);
+      if (distance > 220) safe = true;
+    }
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = "none";
+    dodgeCount++;
+    hint.textContent = hints[hintIndex % hints.length];
+    hintIndex++;
+    const growth = Math.min(dodgeCount, 6);
+    yesBtn.classList.add("grown");
+    yesBtn.style.fontSize = (1.05 + growth * 0.06) + "rem";
+    yesBtn.style.padding =
+        (16 + growth * 2) + "px " + (38 + growth * 4) + "px";
+  }
+
+  noBtn.addEventListener('mouseenter', moveNoButton);
+  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); moveNoButton(); });
+  noBtn.addEventListener('click', function(e){ e.preventDefault(); moveNoButton(); });
+
+  // Real-time proximity dodge: moves away the moment the cursor gets close,
+  // so it's never actually catchable by a direct press.
+  let lastDodgeTime = 0;
+  document.addEventListener('mousemove', (e) => {
+    if(document.getElementById('screen-question').classList.contains('hidden')) return;
+    const btnRect = noBtn.getBoundingClientRect();
+    const cx = btnRect.left + btnRect.width/2;
+    const cy = btnRect.top + btnRect.height/2;
+    const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+    const now = Date.now();
+    if(dist < 85 && now - lastDodgeTime > 120){
+      lastDodgeTime = now;
+      moveNoButton();
+    }
+  });
+
+  // Reasons content
+  const reasons = [
+    "😂 Her laugh even though it sounds like a man's I miss it.",
+    "🤣 Her talent for turning any inappropriate situation into a joke.",
+    "🚶‍♀️ Her walking over to my floor just to be near. I miss seeing her.",
+    "🤍 Checking up on me and holding space whenever I feel down.",
+    "🫶 Needing my help sometimes. I like being the one she leans on.",
+    "😌 The way she calms my whole nervous system just by being around.",
+    "🎭 Her gift for blowing any situation wildly out of proportion.",
+    "😊 Her smile. Genuinely her greatest feature.",
+    "✨ The way being around her makes me want to be a better person.",
+    "🌟 Her ability to light up a room without even knowing she's doing it.",
+    "💛 I feel happier around her even though I struggle to show it.",
+    "🥰 How excited she gets to see me and talk to me. I appreciate that more than she knows.",
+    "🍆 Spencer misses her too.",
+    "🥹 She was the first person I ever had salt in my eyes in front of and she just understood.",
+    "💖 Opening up to her is second nature because she's the one who creates that space.",
+    "❤️ You. I just miss you."
+  ];
+
+  const grid = document.getElementById('notes-grid');
+  const progressEl = document.getElementById('progress');
+  let openedCount = 0;
+
+  reasons.forEach((text, i) => {
+    const note = document.createElement('div');
+    note.className = 'note' + (i === reasons.length - 1 ? ' final' : '');
+    note.innerHTML = `
+      <div class="note-inner">
+        <div class="note-face note-front">
+          <div class="note-number">${i+1}</div>
+          <div class="note-seal">tap to open</div>
+        </div>
+        <div class="note-face note-back">
+          <div>${text}</div>
+          <div class="note-close-hint">tap to close</div>
+        </div>
+      </div>
+    `;
+    note.addEventListener("click", () => {
+        if (note.classList.contains("opened")) {
+            note.classList.remove("opened");
+            return;
+        }
+        note.classList.add("opened");
+        if (!note.dataset.counted) {
+            note.dataset.counted = "true";
+            openedCount++;
+            progressEl.textContent = openedCount + " of 16 opened";
+        }
+    });
+    grid.appendChild(note);
+  });
+
+  // Transition to reasons screen
+  yesBtn.addEventListener('click', () => {
+    document.getElementById('screen-question').classList.add('hidden');
+    document.getElementById('screen-reasons').classList.remove('hidden');
+    window.scrollTo(0,0);
+  });
+</script>
+
+</body>
+</html>
